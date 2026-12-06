@@ -1,0 +1,87 @@
+# Project Watch Detection & Scoring Thresholds
+# All module thresholds must live here and never be hardcoded inline.
+
+similarity:
+  minhash_num_perm: 128
+  shingle_size: 5
+  jaccard: 0.80
+  tfidf_cosine: 0.80
+  embedding_cosine: 0.90
+  boilerplate_doc_freq_ratio: 0.60
+  boilerplate_sim_threshold: 0.90
+  metadata_time_window_hours: 24
+  min_shared_typos: 3
+  min_token_length: 40
+
+network:
+  min_shared_attributes: 1
+  address_fuzzy_threshold: 90.0
+  commercial_complex_min_companies: 10
+  commercial_complex_weight_factor: 0.3
+  max_company_hops: 2
+  bid_rotation_min_companies: 3
+  bid_rotation_min_tenders: 8
+  bid_rotation_win_share_max: 0.55
+  cover_bidder_min_bids: 8
+  shell_company_max_age_days: 180
+  shell_residential_keywords:
+    - flat
+    - apartment
+    - house no
+    - mohalla
+    - gali
+    - niwas
+
+pricing:
+  min_peer_group_size: 10
+  bid_to_estimate_min: 0.98
+  bid_to_estimate_peer_median_max: 0.90
+  cv_peer_percentile: 10.0
+  rel_diff_peer_percentile: 90.0
+  single_bidder_count: 1
+  repeated_bidders_min_tenders: 3
+  unit_rate_peer_percentile: 95.0
+
+payments:
+  progress_lag_pct_threshold: 20.0
+  front_loading_pct: 40.0
+  front_loading_period_pct: 10.0
+  march_clustering_pct: 50.0
+  final_payment_min_progress_pct: 95.0
+  cost_overrun_pct: 25.0
+  time_overrun_pct: 50.0
+
+satellite:
+  road_buffer_meters: 25.0
+  control_buffer_inner_meters: 150.0
+  control_buffer_outer_meters: 250.0
+  before_window_days: 90
+  after_window_days: 60
+  max_cloud_pct: 20.0
+  min_clear_images: 3
+  ndvi_drop: 0.15
+  brightness_rise: 0.05
+  sar_backscatter_change_db: 1.5
+  min_payment_pct_for_flag: 50.0
+  high_severity_payment_pct: 90.0
+
+scoring:
+  max_score: 100.0
+  min_ml_labelled_contracts: 50
+  module_weights:
+    similarity: 20.0
+    network: 25.0
+    pricing: 15.0
+    payments: 20.0
+    satellite: 20.0
+  severity_multipliers:
+    "1": 0.2
+    "2": 0.4
+    "3": 0.6
+    "4": 0.8
+    "5": 1.0
+  risk_bands:
+    minimal_max: 14.99
+    low_max: 39.99
+    medium_max: 69.99
+    high_min: 70.0
